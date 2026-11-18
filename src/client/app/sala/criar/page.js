@@ -1,14 +1,29 @@
 'use client'
 
+import ApiClient from "@/app/apiClient";
 import { Form, Input, Button } from "antd";
+import { useRouter } from "next/navigation";
 import { useRef } from "react";
+import toast from "react-hot-toast";
 
 export default function CriarSalaPage() {
 
     const nomeSala = useRef(null);
 
-    function criarSala() {
+    const router = new useRouter();
 
+    async function criarSala() {
+        try {
+            await ApiClient.post(`/sala&nome=${nomeSala.current.input.value}`);
+
+            toast.success("Sala criada com sucesso!");    
+
+            // Todo: Implementar o replace de navegação para pagina de listagem de salas!!!!!!!!!!
+            // router.replace("/");
+
+        } catch(err) {
+            toast.error("Ocorreu um erro ao criar a sala!");
+        }
     }
 
     return (
