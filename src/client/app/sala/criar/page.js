@@ -19,7 +19,7 @@ export default function CriarSalaPage() {
             toast.success("Sala criada com sucesso!");    
 
             // Todo: Implementar o replace de navegação para pagina de listagem de salas!!!!!!!!!!
-            // router.replace("/");
+            router.replace("/sala/listar");
 
         } catch(err) {
             toast.error("Ocorreu um erro ao criar a sala!");
