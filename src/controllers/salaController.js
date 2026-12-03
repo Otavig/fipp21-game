@@ -1,16 +1,25 @@
+import RodadaRepository from "../repositories/rodadaRepository.js";
 import SalaRepository from "../repositories/salaRepository.js"
 
 export default class SalaController {
     #repository
+    #rodRepo
 
     constructor() {
         this.#repository = new SalaRepository();
+        this.#rodRepo = new RodadaRepository()
     }
 
     async listarPorUsu(req,res){
         try{
             let {id} =  req.login
             let lista = await this.#repository.listarPorUsu(id)
+            for(let l of lista){
+                let rodadas = await this.#rodRepo.listarPorSala(l.salId)
+                let ult = rodadas.pop()
+                if(ult.rodDtfim) l.status = 'Encerrado'
+                else l.status = 'Em andamento'
+            }
             if(lista.length == 0) return res.status(204).json({msg:'Nenhuma sala encontrada para esse usuário'})
             else return res.status(200).json(lista)
         }catch(er){

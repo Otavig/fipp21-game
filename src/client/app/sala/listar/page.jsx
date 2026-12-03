@@ -1,22 +1,36 @@
+'use client'
 import ApiClient from "@/app/apiClient"
 import { useEffect, useState } from "react"
-import { Card, Button } from 'antd'
-import salaCard from "@/app/components/salaCard"
+import { useRouter } from "next/navigation";
+import { Card, Button, Spin } from 'antd'
 
 export default function salasListar(){
     const [salas,setSalas] = useState([])
+    const [loading,setLoading] = useState(true)
+    const router = new useRouter()
 
     async function carregarSalas() {
-        let s = await ApiClient.get('/sala/lista-usu')
-        if(s) setSalas(s)
+        let s = await ApiClient.get('/sala/lista-usu');
+        if(s){
+            setSalas(s);
+            setLoading(false);
+        }
     }
 
     useEffect(() => {
-        carregarSalas()
+        carregarSalas();
     },[])
 
     return(
         <div>
+        {
+            carregando ?
+            <div style={{justifyContent:'center', padding:40}}>
+                <Spin size='large'/>
+            </div> 
+            :
+            <div>Carregando...</div>
+        }
         {
             salas.map((value,index) => {
                 return <div key={index}>
@@ -26,7 +40,7 @@ export default function salasListar(){
         }
             <div>
                 <Card size='small' style={{width:300}}>
-                    <Button>Criar Nova Sala</Button>
+                    <Button onclick={() => {router.replace('/sala/criar')}} >Criar Nova Sala</Button>
                     <Button>Entrar Em Sala</Button>
                 </Card>
             </div>

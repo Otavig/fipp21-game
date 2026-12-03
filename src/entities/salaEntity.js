@@ -4,6 +4,7 @@ export default class SalaEntity extends BaseEntity{
     #salId;
     #salNome;
     #usuId;
+    #status
 
     get salId() { this.#salId }
     set salId(id) { this.#salId = id }
@@ -13,6 +14,9 @@ export default class SalaEntity extends BaseEntity{
  
     get usuId() { this.#usuId }
     set usuId(usuId) { this.#usuId = usuId }
+
+    get status(){this.#status}
+    set status(s){this.#status = s}
 
     constructor(salId, salNome, usuId) {
         super();
