@@ -10,15 +10,15 @@ export default function salasListar(){
     const router = new useRouter()
 
     async function carregarSalas() {
-        let s = await ApiClient.get('/sala/lista-usu')
+        let s = await ApiClient.get('/sala/lista-usu');
         if(s){
-            setSalas(s)
-            setLoading(false)
+            setSalas(s);
+            setLoading(false);
         }
     }
 
     useEffect(() => {
-        carregarSalas()
+        carregarSalas();
     },[])
 
     return(
@@ -27,7 +27,9 @@ export default function salasListar(){
             carregando ?
             <div style={{justifyContent:'center', padding:40}}>
                 <Spin size='large'/>
-            </div>
+            </div> 
+            :
+            <div>Carregando...</div>
         }
         {
             salas.map((value,index) => {
@@ -38,7 +40,7 @@ export default function salasListar(){
         }
             <div>
                 <Card size='small' style={{width:300}}>
-                    <Button onclick={router.replace('/sala/criar')} >Criar Nova Sala</Button>
+                    <Button onclick={() => {router.replace('/sala/criar')}} >Criar Nova Sala</Button>
                     <Button>Entrar Em Sala</Button>
                 </Card>
             </div>
