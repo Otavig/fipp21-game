@@ -24,26 +24,27 @@ export default function salasListar(){
     return(
         <div>
         {
-            carregando ?
+            loading ?
             <div style={{justifyContent:'center', padding:40}}>
                 <Spin size='large'/>
             </div> 
             :
-            <div>Carregando...</div>
-        }
-        {
-            salas.map((value,index) => {
-                return <div key={index}>
-                    <salaCard props={value}/>
-                </div>
-            })
-        }
             <div>
-                <Card size='small' style={{width:300}}>
-                    <Button onclick={() => {router.replace('/sala/criar')}} >Criar Nova Sala</Button>
-                    <Button>Entrar Em Sala</Button>
-                </Card>
+            {
+                salas.map((value,index) => {
+                    return <div key={index}>
+                        <salaCard props={value}/>
+                    </div>
+                })
+            }
+                <div>
+                    <Card size='small' style={{width:300}}>
+                        <Button onclick={() => {router.replace('/sala/criar')}}>Criar Nova Sala</Button>
+                        <Button>Entrar Em Sala</Button>
+                    </Card>
+                </div>
             </div>
+        }
         </div>
     )
 }
