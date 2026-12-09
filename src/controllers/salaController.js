@@ -1,28 +1,9 @@
-import SalaRepository from "../repositories/salaRepository.js"
-
 export default class SalaController {
-    #repository
+    constructor(jogo) { this.jogo = jogo; }
 
-    constructor() {
-        this.#repository = new SalaRepository();
-    }
-
-    async criarSala(req, res) {
-        const { nome } = req.params;
-        try {
-            if(!nome || nome.trim() === "") {
-                res.send(400).json({msg: "Nome da sala inválido ou ausente"});
-            }
-
-            // Descriptografar dados do usuario para alcançar o id
-            const { id } = req.login; //id do usuario
-
-            let codigoSala = await this.#repository.criar(nome, id);
-
-            res.status(201).json({msg: "Sala criada com sucesso!", codigoSala});
-        } catch (error) {
-            console.error(error);
-            res.status(500).json({msg: "Erro interno no servidor!"});
-        }
-    }
+    listarPorUsu = async (req, res) => { res.json(await this.jogo.listar(req.login.id)); };
+    criarSala = async (req, res) => { res.status(201).json(await this.jogo.criar(req.login.id, req.body.nome)); };
+    entrar = async (req, res) => { res.json(await this.jogo.entrar(req.params.id, req.login)); };
+    estado = async (req, res) => { res.json(await this.jogo.obter(req.params.id, req.login.id)); };
+    sair = async (req, res) => { res.json(await this.jogo.sair(req.params.id, req.login.id)); };
 }
