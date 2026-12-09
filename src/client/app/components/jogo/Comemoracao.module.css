@@ -1,0 +1,25 @@
+.chuva {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+.chuva span {
+  position: absolute;
+  top: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff6cf, var(--lima) 45%, #6f9a14);
+  box-shadow: 0 0 14px rgba(201, 255, 79, 0.7), inset 0 0 0 2px rgba(0, 0, 0, 0.2);
+  animation: cair linear forwards;
+}
+.ouro span {
+  background: radial-gradient(circle at 35% 30%, #fff6cf, var(--latao) 45%, #8a6a28);
+  box-shadow: 0 0 14px rgba(224, 184, 98, 0.8), inset 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+@keyframes cair {
+  to {
+    transform: translateY(112vh) rotate(var(--giro)) rotateY(720deg);
+    opacity: 0.9;
+  }
+}

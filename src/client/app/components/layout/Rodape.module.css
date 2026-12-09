@@ -1,0 +1,26 @@
+.rodape {
+  margin-top: 90px;
+  border-top: 1px solid var(--borda);
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.4));
+}
+.dentro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 34px 0;
+}
+.texto {
+  margin: 0;
+  max-width: 460px;
+  font-size: 0.9rem;
+  color: var(--marfim-fraco);
+}
+.mini {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--latao);
+}

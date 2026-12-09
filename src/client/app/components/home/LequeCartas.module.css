@@ -1,0 +1,99 @@
+.palco {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+}
+.aura {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 255, 79, 0.22), rgba(89, 240, 210, 0.08) 50%, transparent 70%);
+  filter: blur(8px);
+  animation: respirar 6s ease-in-out infinite;
+}
+@keyframes respirar {
+  50% {
+    transform: scale(1.12);
+    opacity: 0.8;
+  }
+}
+
+.carta {
+  position: absolute;
+  width: 170px;
+  transform: translate(var(--x), var(--y)) rotate(var(--rot));
+  transform-origin: 50% 120%;
+  filter: drop-shadow(0 24px 24px rgba(0, 0, 0, 0.6));
+  animation: entrar 1s var(--mola) both, flutuar 7s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.12s), calc(1s + var(--i) * -1.1s);
+}
+.carta img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translate(0, 140px) rotate(0deg) scale(0.6);
+  }
+}
+@keyframes flutuar {
+  50% {
+    transform: translate(var(--x), calc(var(--y) - 16px)) rotate(calc(var(--rot) + 2deg));
+  }
+}
+
+.orbita {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  animation: orbitar 26s linear infinite;
+}
+.fichaOrbita {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: rotate(var(--a)) translateX(215px);
+}
+@keyframes orbitar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.selo {
+  position: absolute;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 26px;
+  border-radius: 999px;
+  color: #2a1f08;
+  background: linear-gradient(180deg, #f6dc9a, #c9a24f);
+  box-shadow: 0 14px 30px -10px rgba(224, 184, 98, 0.7), inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+  transform: rotate(-4deg);
+}
+.selo span {
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.selo strong {
+  font-size: 1.8rem;
+  line-height: 1;
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .palco {
+    height: 380px;
+    transform: scale(0.82);
+  }
+}

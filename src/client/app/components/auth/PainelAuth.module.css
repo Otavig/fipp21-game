@@ -1,0 +1,70 @@
+.pagina {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+}
+.lado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 40px 24px;
+}
+.topo {
+  animation: subir 0.8s var(--suave) both;
+}
+.caixa {
+  width: 100%;
+  max-width: 460px;
+  padding: 30px 32px 34px;
+  animation: subir 0.9s var(--suave) 0.1s both;
+}
+.abas {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 26px;
+  padding: 5px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.35);
+}
+.abas button {
+  position: relative;
+  z-index: 1;
+  height: 44px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: 700 0.85rem var(--fonte-texto), sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--marfim-fraco);
+  transition: color 0.3s;
+}
+.abas button[aria-selected="true"] {
+  color: var(--abismo);
+}
+.indicador {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #d9ff7a, #a6e03a);
+  box-shadow: 0 6px 20px -6px rgba(201, 255, 79, 0.6);
+  transition: transform 0.5s var(--mola);
+}
+.abas[data-aba="cadastro"] .indicador {
+  transform: translateX(100%);
+}
+.formulario {
+  animation: subir 0.5s var(--suave) both;
+}
+
+@media (max-width: 900px) {
+  .pagina {
+    grid-template-columns: 1fr;
+  }
+}

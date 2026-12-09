@@ -1,0 +1,111 @@
+.botao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  cursor: pointer;
+  overflow: hidden;
+  font: 700 0.95rem var(--fonte-texto), sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 14px;
+  padding: 0 26px;
+  height: 50px;
+  transition: transform 0.35s var(--mola), box-shadow 0.35s var(--suave), filter 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.botao:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.02);
+}
+.botao:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+.botao:focus-visible {
+  outline: 2px solid var(--marfim);
+  outline-offset: 3px;
+}
+.botao:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.8) brightness(0.65);
+}
+
+.rotulo,
+.icone {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+}
+
+
+.brilho {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--suave);
+}
+.botao:hover:not(:disabled) .brilho {
+  transform: translateX(120%);
+}
+
+.lima {
+  color: var(--abismo);
+  background: linear-gradient(180deg, #d9ff7a, #a6e03a);
+  box-shadow: 0 10px 30px -8px rgba(201, 255, 79, 0.55), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+}
+.latao {
+  color: #2a1f08;
+  background: linear-gradient(180deg, #f6dc9a, #c9a24f);
+  box-shadow: 0 10px 30px -10px rgba(224, 184, 98, 0.6), inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+}
+.fantasma {
+  color: var(--marfim);
+  background: rgba(245, 238, 221, 0.06);
+  box-shadow: inset 0 0 0 1px var(--borda-forte);
+}
+.fantasma:hover:not(:disabled) {
+  background: rgba(245, 238, 221, 0.12);
+}
+.perigo {
+  color: #fff;
+  background: linear-gradient(180deg, #ff7a6b, #d63a2b);
+  box-shadow: 0 10px 30px -8px rgba(255, 93, 77, 0.55), inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.sm {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 0.8rem;
+  border-radius: 12px;
+}
+.lg {
+  height: 60px;
+  padding: 0 34px;
+  font-size: 1.05rem;
+  border-radius: 16px;
+}
+.bloco {
+  width: 100%;
+}
+
+.carregando .rotulo {
+  opacity: 0.4;
+}
+.carregando::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  animation: girar 0.7s linear infinite;
+}
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
