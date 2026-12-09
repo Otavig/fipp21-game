@@ -1,0 +1,156 @@
+.cartao {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 24px 22px;
+  border-radius: var(--raio);
+  border: 1px solid var(--borda);
+  background: linear-gradient(165deg, rgba(12, 74, 67, 0.65), rgba(3, 26, 23, 0.85));
+  box-shadow: 0 24px 50px -30px #000;
+  animation: subir 0.7s var(--suave) both;
+  animation-delay: calc(var(--i) * 90ms);
+  transition: transform 0.5s var(--mola), border-color 0.3s, box-shadow 0.4s;
+}
+.cartao:hover {
+  transform: translateY(-8px) rotate(-0.6deg);
+  border-color: var(--lima);
+  box-shadow: 0 34px 60px -26px rgba(201, 255, 79, 0.35);
+}
+
+.leque {
+  position: absolute;
+  right: -6px;
+  top: -14px;
+  width: 130px;
+  height: 120px;
+}
+.leque img {
+  position: absolute;
+  width: 74px;
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.5));
+  transition: transform 0.6s var(--mola);
+}
+.leque img:first-child {
+  right: 38px;
+  top: 14px;
+  transform: rotate(-12deg);
+}
+.leque img:last-child {
+  right: 0;
+  top: 22px;
+  transform: rotate(10deg);
+}
+.cartao:hover .leque img:first-child {
+  transform: rotate(-26deg) translateX(-10px);
+}
+.cartao:hover .leque img:last-child {
+  transform: rotate(22deg) translateX(8px);
+}
+
+.status {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ao_vivo {
+  color: var(--lima);
+  background: rgba(201, 255, 79, 0.1);
+  border: 1px solid rgba(201, 255, 79, 0.35);
+}
+.ao_vivo i {
+  animation: pulsar 1.8s infinite;
+}
+.encerrada {
+  color: var(--marfim-fraco);
+  background: rgba(245, 238, 221, 0.06);
+  border: 1px solid rgba(245, 238, 221, 0.18);
+}
+
+.nome {
+  margin: 34px 0 0;
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.codigo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--borda-forte);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--latao);
+  font-family: inherit;
+  transition: background 0.2s, transform 0.3s var(--mola);
+}
+.codigo:hover {
+  background: rgba(224, 184, 98, 0.14);
+  transform: scale(1.05);
+}
+.codigo small {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.codigo b {
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+}
+.pessoas {
+  font-size: 0.85rem;
+  color: var(--marfim-fraco);
+}
+.pessoas b {
+  color: var(--marfim);
+}
+
+.entrar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: var(--marfim);
+  background: rgba(245, 238, 221, 0.07);
+  box-shadow: inset 0 0 0 1px var(--borda);
+  transition: background 0.3s, color 0.3s;
+}
+.entrar span {
+  transition: transform 0.4s var(--mola);
+}
+.cartao:hover .entrar {
+  background: var(--lima);
+  color: var(--abismo);
+}
+.cartao:hover .entrar span {
+  transform: translateX(6px);
+}

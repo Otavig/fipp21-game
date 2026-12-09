@@ -1,0 +1,58 @@
+.ficha {
+  --borda-tracejada: rgba(255, 255, 255, 0.92);
+  position: relative;
+  width: var(--t);
+  height: var(--t);
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: default;
+  color: #fff;
+  background:
+    repeating-conic-gradient(var(--borda-tracejada) 0 12deg, transparent 12deg 30deg),
+    radial-gradient(circle at 35% 30%, var(--c1), var(--c2));
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), 0 14px 22px -6px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.35s var(--mola), box-shadow 0.3s;
+}
+button.ficha {
+  cursor: pointer;
+}
+button.ficha:hover:not(:disabled) {
+  transform: translateY(-8px) rotate(-6deg);
+}
+button.ficha:active:not(:disabled) {
+  transform: translateY(0) scale(0.92);
+}
+button.ficha:disabled {
+  filter: grayscale(1) brightness(0.55);
+  cursor: not-allowed;
+}
+
+.miolo {
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 calc(var(--t) * 0.3) var(--fonte-texto), sans-serif;
+  background: radial-gradient(circle at 35% 30%, var(--c1), var(--c2));
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), inset 0 -4px 8px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.clara {
+  color: #1a1a1a;
+}
+.clara .miolo {
+  text-shadow: none;
+}
+.clara {
+  --borda-tracejada: #c0392b;
+}
+
+.selecionada {
+  transform: translateY(-10px);
+  box-shadow: 0 0 0 3px var(--lima), 0 0 26px 4px rgba(201, 255, 79, 0.55), 0 14px 22px -6px rgba(0, 0, 0, 0.7);
+}

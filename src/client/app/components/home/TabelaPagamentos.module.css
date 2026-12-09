@@ -1,0 +1,81 @@
+.secao {
+  padding-top: 90px;
+  scroll-margin-top: 80px;
+}
+.nota {
+  text-align: center;
+  margin: 22px 0 28px;
+  color: var(--marfim-fraco);
+}
+.nota b {
+  color: var(--latao);
+}
+.tabela {
+  max-width: 820px;
+  margin-inline: auto;
+  overflow: hidden;
+}
+.linha {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px;
+  border-bottom: 1px solid rgba(224, 184, 98, 0.16);
+  transition: background 0.3s, padding-left 0.4s var(--suave);
+}
+.linha:last-child {
+  border-bottom: 0;
+}
+.linha::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--cor);
+  box-shadow: 0 0 14px var(--cor);
+}
+.linha:hover {
+  background: rgba(245, 238, 221, 0.05);
+  padding-left: 40px;
+}
+.linha span {
+  font-size: 0.9rem;
+  color: var(--marfim-fraco);
+}
+.nome {
+  margin: 0 0 3px;
+  font-size: 1.25rem;
+}
+.retorno {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font: italic 700 2rem var(--fonte-display), serif;
+  color: var(--cor);
+  line-height: 1;
+}
+.retorno small {
+  margin-top: 4px;
+  font: 600 0.68rem var(--fonte-texto), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--marfim-fraco);
+}
+
+.ouro {
+  --cor: var(--latao);
+}
+.lima {
+  --cor: var(--lima);
+}
+.neutro {
+  --cor: var(--ciano);
+}
+.coral {
+  --cor: var(--coral);
+}

@@ -1,0 +1,60 @@
+.placar {
+  position: absolute;
+  z-index: 6;
+  top: 26px;
+  left: clamp(14px, 3vw, 40px);
+  width: 210px;
+  padding: 14px 16px 12px;
+}
+.placar h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--latao);
+}
+.placar ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.placar li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+.eu {
+  background: rgba(201, 255, 79, 0.1);
+}
+.pos {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--abismo);
+  background: var(--latao);
+}
+.nome {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.placar b {
+  color: var(--lima);
+}
+
+@media (max-width: 1180px) {
+  .placar {
+    display: none;
+  }
+}

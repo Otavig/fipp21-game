@@ -1,0 +1,52 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.4s var(--mola);
+}
+
+.logo:hover {
+  transform: scale(1.04);
+}
+
+.logo:hover .marca {
+  transform: rotate(90deg);
+}
+
+.marca {
+  width: 40px;
+  height: 40px;
+  transition: transform 0.7s var(--suave);
+  filter: drop-shadow(0 0 10px rgba(201, 255, 79, 0.35));
+}
+
+.texto {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  line-height: 1;
+}
+
+.nome {
+  font-size: 1.5rem;
+  letter-spacing: 0.14em;
+  color: var(--marfim);
+}
+
+.vinte {
+  font-size: 1.7rem;
+  font-style: italic;
+  color: var(--lima);
+  text-shadow: 0 0 18px rgba(201, 255, 79, 0.5);
+}
+
+.lg .marca {
+  width: 56px;
+  height: 56px;
+}
+.lg .nome {
+  font-size: 2.1rem;
+}
+.lg .vinte {
+  font-size: 2.4rem;
+}

@@ -1,0 +1,54 @@
+.secao {
+  padding-top: 90px;
+  scroll-margin-top: 80px;
+}
+.grade {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.grupo {
+  text-align: center;
+  padding: 30px 20px 28px;
+  border-radius: var(--raio);
+  border: 1px solid var(--borda);
+  background: radial-gradient(ellipse at 50% 0%, rgba(89, 240, 210, 0.1), transparent 65%), rgba(0, 0, 0, 0.22);
+}
+.cartas {
+  height: 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.cartas img {
+  width: 104px;
+  margin: 0 -22px;
+  border-radius: 8px;
+  transform: rotate(calc(var(--k) * 11deg)) translateY(calc(var(--k) * var(--k) * 6px));
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.55));
+  transition: transform 0.5s var(--mola);
+}
+.grupo:hover .cartas img {
+  transform: rotate(calc(var(--k) * 19deg)) translateY(calc(var(--k) * var(--k) * 6px - 10px));
+}
+.valor {
+  display: block;
+  font-size: 2.6rem;
+  font-style: italic;
+  color: var(--lima);
+  text-shadow: 0 0 24px rgba(201, 255, 79, 0.35);
+}
+.grupo p {
+  margin: 6px auto 0;
+  max-width: 240px;
+  color: var(--marfim-fraco);
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+}

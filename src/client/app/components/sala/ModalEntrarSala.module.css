@@ -1,0 +1,28 @@
+.corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  padding: 10px 6px 6px;
+}
+.sobre {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--latao);
+}
+.corpo h2 {
+  margin: 0;
+  font-size: 2.2rem;
+}
+.corpo p {
+  margin: 0 0 6px;
+  color: var(--marfim-fraco);
+}
+.campo {
+  text-align: center;
+  font: 800 2.2rem var(--fonte-display), serif !important;
+  letter-spacing: 0.35em;
+  height: 72px;
+}

@@ -1,0 +1,39 @@
+.caixa {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 44px 34px 32px;
+  animation: subir 0.8s var(--suave) 0.1s both;
+}
+.fichas {
+  position: absolute;
+  top: -34px;
+  right: 24px;
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  transform: rotate(6deg);
+}
+.regras {
+  margin: 4px 0 26px;
+  padding: 16px 18px 16px 34px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px dashed var(--borda);
+  color: var(--marfim-fraco);
+  line-height: 1.9;
+  font-size: 0.92rem;
+}
+.regras li::marker {
+  color: var(--lima);
+  content: "♦  ";
+}
+.regras b {
+  color: var(--marfim);
+}
+.botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}

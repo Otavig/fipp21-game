@@ -1,0 +1,171 @@
+.assento {
+  --cor: var(--marfim);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 0;
+  min-width: 0;
+  transform: translateY(var(--dy)) rotate(var(--rot));
+  transition: opacity 0.5s, filter 0.5s;
+}
+.areaMao {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.aposta {
+  min-height: 74px;
+  display: grid;
+  place-items: end center;
+}
+.circulo {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px dashed rgba(201, 255, 79, 0.35);
+  box-shadow: inset 0 0 16px rgba(201, 255, 79, 0.1);
+}
+
+.placa {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 8px 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(2, 16, 14, 0.9), rgba(3, 26, 23, 0.9));
+  border: 1px solid var(--borda);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.3s, box-shadow 0.4s;
+}
+.placa strong {
+  display: block;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.placa small {
+  color: var(--latao);
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--abismo);
+  background: linear-gradient(135deg, var(--marfim), #b9b09a);
+}
+.eu .avatar {
+  background: linear-gradient(135deg, var(--lima), var(--ciano));
+}
+.eu .placa {
+  border-color: var(--borda-forte);
+}
+.sem {
+  position: absolute;
+  right: -8px;
+  top: -10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--coral);
+}
+
+
+.naVez .placa {
+  border-color: var(--lima);
+  box-shadow: 0 0 0 3px rgba(201, 255, 79, 0.2), 0 0 34px -2px rgba(201, 255, 79, 0.6);
+}
+.naVez .placa::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--ang, 0deg), transparent 0 60%, var(--lima) 85%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: varrer 2s linear infinite;
+}
+@property --ang {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes varrer {
+  to {
+    --ang: 360deg;
+  }
+}
+
+.ganhou .placa {
+  border-color: var(--latao);
+  box-shadow: 0 0 40px -4px rgba(224, 184, 98, 0.7);
+}
+.apagado {
+  opacity: 0.62;
+  filter: saturate(0.5);
+}
+.tremer .areaMao {
+  animation: tremer 0.6s 0.1s;
+}
+@keyframes tremer {
+  20%, 60% {
+    transform: translateX(-9px);
+  }
+  40%, 80% {
+    transform: translateX(9px);
+  }
+}
+
+
+@media (max-width: 640px) {
+  .assento {
+    transform: none;
+    gap: 8px;
+  }
+  .placa {
+    flex-direction: column;
+    gap: 0;
+    padding: 6px 10px;
+    border-radius: 14px;
+    text-align: center;
+  }
+  .avatar {
+    display: none;
+  }
+  .placa strong {
+    font-size: 0.72rem;
+    white-space: normal;
+  }
+  .placa small {
+    font-size: 0.68rem;
+  }
+  .aposta {
+    min-height: 60px;
+  }
+  .circulo {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-height: 760px) {
+  .assento {
+    gap: 6px;
+  }
+  .aposta {
+    min-height: 44px;
+  }
+}
