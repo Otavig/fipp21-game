@@ -1,0 +1,47 @@
+.selo {
+  --cor: var(--lima);
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  top: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 20px 8px;
+  border-radius: 10px;
+  border: 3px solid var(--cor);
+  color: var(--cor);
+  background: rgba(2, 16, 14, 0.9);
+  box-shadow: 0 0 30px -4px var(--cor), inset 0 0 0 2px rgba(0, 0, 0, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-9deg);
+  animation: carimbar 0.55s var(--mola) both;
+  pointer-events: none;
+}
+.selo span {
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.1;
+}
+.selo b {
+  font-size: 0.95rem;
+}
+@keyframes carimbar {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-9deg) scale(2.6);
+  }
+}
+.blackjack {
+  --cor: var(--latao);
+  background: linear-gradient(180deg, rgba(60, 44, 10, 0.95), rgba(2, 16, 14, 0.95));
+}
+.empate {
+  --cor: var(--ciano);
+}
+.perdeu,
+.estourou {
+  --cor: var(--coral);
+}

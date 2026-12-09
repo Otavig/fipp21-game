@@ -1,0 +1,24 @@
+.ornamento {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--latao);
+}
+.linha {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--latao), transparent);
+  opacity: 0.6;
+}
+.losango {
+  width: 9px;
+  height: 9px;
+  background: var(--latao);
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px rgba(224, 184, 98, 0.8);
+}
+.texto {
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+}

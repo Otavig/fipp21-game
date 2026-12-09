@@ -1,0 +1,31 @@
+.perfil {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 28px;
+  animation: subir 0.7s var(--suave) both;
+}
+.avatar {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: italic 800 2rem var(--fonte-display), serif;
+  color: var(--abismo);
+  background: linear-gradient(135deg, var(--lima), var(--ciano));
+  box-shadow: 0 0 0 3px var(--abismo), 0 0 0 6px var(--latao), 0 0 40px rgba(201, 255, 79, 0.3);
+}
+.dados {
+  flex: 1;
+  min-width: 200px;
+}
+.dados h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+.dados p {
+  margin: 4px 0 0;
+  color: var(--marfim-fraco);
+}

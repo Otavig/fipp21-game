@@ -1,0 +1,50 @@
+.caixa {
+  margin-top: 100px;
+}
+.dentro {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 70px 24px;
+  border-radius: 28px;
+  border: 1px solid var(--borda-forte);
+  background:
+    radial-gradient(600px 240px at 50% 0%, rgba(201, 255, 79, 0.18), transparent 70%),
+    linear-gradient(160deg, #0b4a3f, #052a24);
+}
+.dentro::before,
+.dentro::after {
+  content: "♠";
+  position: absolute;
+  font-size: 18rem;
+  line-height: 1;
+  color: rgba(224, 184, 98, 0.07);
+}
+.dentro::before {
+  left: -40px;
+  bottom: -90px;
+  transform: rotate(-14deg);
+}
+.dentro::after {
+  content: "♦";
+  right: -30px;
+  top: -80px;
+  transform: rotate(16deg);
+}
+.titulo {
+  position: relative;
+  margin: 0 0 12px;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+.titulo em {
+  color: var(--lima);
+}
+.dentro p {
+  position: relative;
+  margin: 0 0 30px;
+  color: var(--marfim-fraco);
+  font-size: 1.1rem;
+}
+.dentro > :global(a) {
+  position: relative;
+}

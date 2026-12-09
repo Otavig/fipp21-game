@@ -1,0 +1,31 @@
+.pilha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.torre {
+  position: relative;
+  width: var(--t);
+}
+.ficha {
+  position: absolute;
+  animation: pousar 0.5s var(--mola) both;
+}
+.ficha > * {
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), 0 6px 8px rgba(0, 0, 0, 0.4) !important;
+}
+@keyframes pousar {
+  from {
+    transform: translateY(-60px) rotate(-30deg);
+    opacity: 0;
+  }
+}
+.valor {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--latao);
+  background: rgba(2, 16, 14, 0.8);
+  border: 1px solid var(--borda);
+}

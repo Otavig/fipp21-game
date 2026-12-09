@@ -1,0 +1,97 @@
+.mesa {
+
+  --cw: clamp(44px, min(calc((100dvh - 440px) / 2.7), 10vw), 150px);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.palco {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: min(1500px, 100% - 24px);
+  margin: 8px auto 0;
+  padding: clamp(10px, 3dvh, 40px) clamp(16px, 3vw, 48px) 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dealer,
+.assentos {
+  position: relative;
+  z-index: 2;
+}
+.dealer {
+  display: flex;
+  justify-content: center;
+}
+.sapato {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  right: clamp(26px, 7%, 110px);
+}
+.assentos {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 34px);
+  padding: 0 clamp(0px, 3vw, 60px);
+}
+
+.dock {
+  position: relative;
+  z-index: 10;
+  flex: none;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px 14px;
+}
+.mensagem {
+  margin: 0;
+  font-family: var(--fonte-display), serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--marfim-fraco);
+  animation: subir 0.4s var(--suave) both;
+}
+
+@media (max-width: 900px) {
+  .palco {
+    padding-top: 10px;
+  }
+  .sapato {
+    top: 26px;
+    right: 14px;
+    transform: scale(0.75);
+    transform-origin: top right;
+  }
+}
+@media (max-width: 560px) {
+  .palco {
+    width: calc(100% - 12px);
+    padding-inline: 6px;
+  }
+  .assentos {
+    padding-inline: 0;
+    gap: 2px;
+  }
+}
+
+
+@media (max-height: 760px) {
+  .palco {
+    gap: 4px;
+    padding-bottom: 4px;
+  }
+  .dock {
+    min-height: 0;
+    padding: 4px 16px 8px;
+  }
+}

@@ -1,0 +1,43 @@
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 56px 24px;
+}
+.vazio h3 {
+  margin: 26px 0 8px;
+  font-size: 1.9rem;
+}
+.vazio p {
+  margin: 0 0 26px;
+  max-width: 420px;
+  color: var(--marfim-fraco);
+  line-height: 1.6;
+}
+.pilha {
+  position: relative;
+  width: 110px;
+  height: 140px;
+}
+.pilha img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: 8px;
+  transform: rotate(calc((var(--i) - 1) * 14deg));
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.5));
+  animation: embaralhar 4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.25s);
+}
+@keyframes embaralhar {
+  50% {
+    transform: rotate(calc((var(--i) - 1) * 26deg)) translateY(-10px);
+  }
+}
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}

@@ -1,0 +1,75 @@
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, rgba(2, 16, 14, 0.85), rgba(2, 16, 14, 0.4));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--borda);
+}
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 74px;
+}
+.nav {
+  display: flex;
+  gap: 6px;
+}
+.link {
+  position: relative;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  color: var(--marfim-fraco);
+  transition: color 0.25s;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 4px;
+  height: 2px;
+  background: var(--lima);
+  box-shadow: 0 0 10px var(--lima);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--suave);
+}
+.link:hover,
+.ativo {
+  color: var(--marfim);
+}
+.link:hover::after,
+.ativo::after {
+  transform: scaleX(1);
+}
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.avatar {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 800;
+  color: var(--abismo);
+  background: linear-gradient(135deg, var(--lima), var(--ciano));
+  box-shadow: 0 0 0 2px var(--abismo), 0 0 0 4px var(--latao);
+  transition: transform 0.4s var(--mola);
+}
+.avatar:hover {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+@media (max-width: 720px) {
+  .nav {
+    display: none;
+  }
+}

@@ -1,0 +1,42 @@
+.dealer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.placa {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 28px;
+  border-radius: 4px;
+  font-size: 1.05rem;
+  font-style: italic;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #2a1f08;
+  background: linear-gradient(180deg, #f6dc9a, #b88f3e);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 0 0 2px rgba(255, 255, 255, 0.3);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+}
+.placa i {
+  width: 6px;
+  height: 6px;
+  background: #2a1f08;
+  transform: rotate(45deg);
+}
+.ativo .placa {
+  animation: brilhar 1.4s ease-in-out infinite;
+}
+@keyframes brilhar {
+  50% {
+    box-shadow: 0 0 14px rgba(246, 220, 154, 0.7);
+  }
+}
+.regra {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 238, 221, 0.45);
+}

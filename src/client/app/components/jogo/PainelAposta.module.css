@@ -1,0 +1,64 @@
+.painel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 34px;
+  animation: subir 0.5s var(--suave) both;
+}
+.fichas {
+  display: flex;
+  gap: 10px;
+  padding: 18px 20px 12px;
+}
+.resumo {
+  display: flex;
+  gap: 26px;
+}
+.valorAposta {
+  width: 140px;
+}
+.resumo small {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--latao);
+}
+.resumo strong {
+  font-size: 2rem;
+  font-style: italic;
+  line-height: 1.1;
+}
+.resumo div:first-child strong {
+  color: var(--lima);
+}
+.botoes {
+  display: flex;
+  gap: 12px;
+}
+.quebrado {
+  text-align: center;
+}
+.quebrado strong {
+  font-size: 1.8rem;
+  color: var(--coral);
+}
+.quebrado p {
+  margin: 6px 0 16px;
+  color: var(--marfim-fraco);
+}
+
+@media (max-width: 640px) {
+  .fichas {
+    gap: 6px;
+    padding: 14px 4px 8px;
+  }
+  .botoes {
+    width: 100%;
+  }
+  .botoes > * {
+    flex: 1;
+    padding: 0 12px;
+  }
+}

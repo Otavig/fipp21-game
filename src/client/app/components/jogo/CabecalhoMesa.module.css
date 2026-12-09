@@ -1,0 +1,54 @@
+.topo {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px clamp(16px, 3vw, 34px);
+  border-bottom: 1px solid var(--borda);
+  background: linear-gradient(180deg, rgba(2, 16, 14, 0.9), rgba(2, 16, 14, 0.4));
+}
+.centro {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.codigo,
+.info {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 5px 16px;
+  border-radius: 10px;
+  color: var(--latao);
+  font-family: inherit;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--borda);
+}
+.codigo {
+  cursor: pointer;
+  border-style: dashed;
+  transition: transform 0.3s var(--mola), background 0.2s;
+}
+.codigo:hover {
+  transform: scale(1.06);
+  background: rgba(224, 184, 98, 0.14);
+}
+.topo small {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  text-align: left;
+}
+.topo b {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--marfim);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
