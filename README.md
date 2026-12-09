@@ -1,5 +1,7 @@
 ![img_db](./docs/assets/modelo-fipp21.png)
 
+Execução, arquitetura, padrões aplicados, endpoints e testes: [documentação do back-end](docs/backend.md).
+
  ## Descrição
 
  Crie uma solução fullstack para uma plataforma de jogo multiplayer, o jogo a ser desenvolvido será o 21 (Blackjack). A solução deverá utilizar Next/React no frontend e Node/Express no backend.

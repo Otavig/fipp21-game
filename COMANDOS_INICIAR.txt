@@ -1,0 +1,97 @@
+FIPP21 - PREPARAR E INICIAR BANCO, BACK-END E FRONT-END
+====================================================
+PowerShell no Windows. Node.js 20.19+ e Docker Desktop em funcionamento.
+Execute uma linha por vez. Se um comando falhar, resolva antes de continuar.
+
+1. PREPARAÇÃO INICIAL - TERMINAL NA RAIZ
+---------------------------------------
+    Set-Location 'C:\Users\DEV BRENO\Desktop\fipp21-game-development'
+    npm ci
+    if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+
+No .env, confira DB_HOST=localhost, DB_PORT=3306, DB_NAME=blackjack,
+DB_USER=admin, DB_PASSWORD=admin, DB_ALLOW_PUBLIC_KEY_RETRIEVAL=true,
+PORT=5000 e CLIENT_URL=http://localhost:3000.
+Defina JWT_SECRET com um segredo próprio de pelo menos 32 caracteres.
+
+    docker compose up -d mysql
+    docker exec mysql mysqladmin ping -h 127.0.0.1 -uroot -proot
+
+Aguarde a resposta "mysqld is alive". Se ainda estiver iniciando, repita o ping.
+
+    npm run db:setup
+    npm run db:check
+    npm run swagger
+
+db:setup cria as sete tabelas e os índices únicos; pode ser repetido.
+db:check apenas confere o modelo, sem alterar ou apagar dados.
+
+ATENÇÃO AO BANCO ANTIGO
+Na revisão de 09/12/2026, blackjack ainda continha tb_migration, colunas
+rod_fase/rod_vez/rod_restantes/tur_ganho e tur_status como VARCHAR.
+db:setup não remove esses restos nem converte partidas antigas.
+Se db:check apontar diferenças, use a seção 4 para preparar um banco novo
+conforme o escopo, preservando o anterior. Não apague o volume do Docker.
+
+2. INICIAR O BACK-END - TERMINAL 1, NA RAIZ
+------------------------------------------
+    Set-Location 'C:\Users\DEV BRENO\Desktop\fipp21-game-development'
+    npm start
+
+API: http://localhost:5000
+Swagger: http://localhost:5000/docs
+
+Durante desenvolvimento, pode usar npm run dev em vez de npm start.
+Use apenas um deles por vez na porta 5000.
+
+3. PREPARAR E INICIAR O FRONT-END - TERMINAL 2
+---------------------------------------------
+    Set-Location 'C:\Users\DEV BRENO\Desktop\fipp21-game-development\src\client'
+    npm ci
+    if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
+
+Confira NEXT_PUBLIC_API_URL=http://localhost:5000 em .env.local.
+
+    npm run dev
+
+Plataforma: http://localhost:3000
+Use localhost tanto no front quanto na API para compartilhar a sessão.
+
+4. OPÇÃO PARA O BANCO ANTIGO: NOVO BANCO SEM APAGAR O ATUAL
+---------------------------------------------------------
+Na raiz, crie outro banco no mesmo MySQL:
+
+    docker exec mysql mysql -uroot -proot -e "CREATE DATABASE IF NOT EXISTS blackjack_escopo; GRANT ALL PRIVILEGES ON blackjack_escopo.* TO 'admin'@'%';"
+
+Altere somente DB_NAME no .env para blackjack_escopo.
+Se definiu DB_NAME antes no PowerShell, remova essa sobrescrita:
+
+    Remove-Item Env:DB_NAME -ErrorAction SilentlyContinue
+    npm run db:setup
+    npm run db:check
+    npm run swagger
+    npm start
+
+O banco novo começa sem contas ou salas; cadastre contas novas pela tela.
+O blackjack antigo permanece intacto. Essa opção não copia partidas antigas.
+
+5. PRÓXIMAS INICIALIZAÇÕES
+--------------------------
+Terminal 1, na raiz:
+    docker compose up -d mysql
+    docker exec mysql mysqladmin ping -h 127.0.0.1 -uroot -proot
+    npm start
+
+Terminal 2, em src/client:
+    npm run dev
+
+Não precisa executar npm ci ou db:setup a cada inicialização.
+Se alterar rotas, execute npm run swagger antes de npm start.
+
+6. ENCERRAR
+------------
+Ctrl+C no terminal do front e no terminal do back.
+Na raiz:
+    docker compose stop mysql
+
+Os dados permanecem no volume para a próxima execução.
