@@ -1,5 +1,6 @@
 
-import BaseEntity from "./baseEntity";
+import BaseEntity from "./baseEntity.js";
+import { pontuar } from '../utils/pagamentoBlackjack.js';
 
 export default class TurnoEntity extends BaseEntity {
     #turId;
@@ -40,5 +41,23 @@ export default class TurnoEntity extends BaseEntity {
             row["par_id"],
             row["rod_id"]
         )
+    }
+
+
+    static statusParaBanco(status) {
+        if (status === 'jogando') return 'Jogando';
+        if (status === 'estourou') return 'Estourou';
+        if (['blackjack', 'venceu'].includes(status)) return 'Ganhou';
+        if (['perdeu', 'desistiu'].includes(status)) return 'Perdeu';
+        return null;
+    }
+
+    static doJogador(jogador, rodadaId, fase) {
+        const status = jogador.status === 'blackjack' && fase === 'jogando' ? null : TurnoEntity.statusParaBanco(jogador.status);
+        return new TurnoEntity(0, pontuar(jogador.cartas), status, jogador.id, rodadaId);
+    }
+
+    static doDealer(rodada) {
+        return new TurnoEntity(0, pontuar(rodada.dealer), rodada.fase === 'resultado' ? null : 'Jogando', null, rodada.id);
     }
 }

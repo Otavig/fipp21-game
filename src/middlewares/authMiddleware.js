@@ -1,37 +1,11 @@
-import jwt from 'jsonwebtoken';
-import UsuarioRepository from '../repositories/usuarioRepository.js';
-var SEGREDO = "BLACKJACK";
-
 export default class AuthMiddleware {
+    constructor(auth) { this.auth = auth; }
 
-    gerarToken(id, nome, email) {
-        return jwt.sign({
-            id: id,
-            nome: nome,
-            email: email,
-        }, SEGREDO, { expiresIn: 1 } );
-    }
-
-    async validar(req, res, next) {
-        let token = req.cookies['token'];
-        if(token){
-            try {
-                let objLogin = jwt.verify(token, SEGREDO);
-                let loginEncontrado = await new UsuarioRepository().obterPorId(objLogin.id);
-                if(loginEncontrado) {
-                    req.login = loginEncontrado;
-                    next();
-                } else {
-                    return res.status(404).json({msg: "Usuário não encontrado!"});
-                }
-            }
-            catch(ex) {
-                res.status(401).json({msg: "Não autorizado!"});
-            }
-        }
-        else{
-            res.status(401).json({msg: "Não autorizado!"});
-        }
-    }
-
+    validar = async (req, res, next) => {
+        try {
+            const bearer = req.headers.authorization?.match(/^Bearer (.+)$/i)?.[1];
+            req.login = await this.auth.autenticar(bearer || req.cookies?.token);
+            next();
+        } catch (error) { next(error); }
+    };
 }

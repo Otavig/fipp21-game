@@ -1,32 +1,30 @@
-import express from 'express';
-import loginRouter from './src/routes/loginRouter.js'
-import usuarioRouter from './src/routes/usuarioRouter.js'
-import salaRouter from './src/routes/salaRouter.js';
+import http from 'node:http';
+import { Server } from 'socket.io';
+import { configurar } from './src/config.js';
+import Database from './src/db/database.js';
+import UsuarioRepository from './src/repositories/usuarioRepository.js';
+import SalaRepository from './src/repositories/salaRepository.js';
+import JogoRepository from './src/repositories/jogoRepository.js';
+import AuthController from './src/controllers/authController.js';
+import JogoController from './src/controllers/jogoController.js';
+import DeckApi from './src/integrations/deckApi.js';
+import { PagamentoBlackjack } from './src/utils/pagamentoBlackjack.js';
+import createApp from './src/app.js';
+import socketInit from './src/sockets/socket.js';
 
-import path from 'path';
-import { fileURLToPath } from 'url';
-const app = express();
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-import http from 'http'
-const server = http.createServer(app);
-import { Server } from 'socket.io'
+const config = configurar();
+const database = new Database(config.database);
+await database.query('SELECT 1');
+const auth = new AuthController(new UsuarioRepository(database), config.secret);
+const jogo = new JogoController(database, new SalaRepository(database), new JogoRepository(database), new DeckApi(), new PagamentoBlackjack());
+const server = http.createServer(createApp({ auth, jogo, config }));
+const io = new Server(server, { cors: { origin: config.origin, credentials: true } });
+socketInit(io, auth, jogo, config.origin);
+server.listen(config.port, () => console.log(`FIPP21: http://localhost:${config.port} | Swagger: /docs`));
 
-import socketInit from './src/sockets/jogoSocket.js';
-
-const io = new Server(server);
-
-
-socketInit(io);
-
-app.use(express.json());
-
-app.use(express.static(__dirname + '/public'));
-
-app.use("/login",loginRouter);
-app.use("/usuario", usuarioRouter);
-app.use("/sala", salaRouter);
-
-server.listen('5000', function() {
-    console.log('backend em execução');
-})
+for (const signal of ['SIGINT', 'SIGTERM']) {
+    process.once(signal, () => io.close(async () => {
+        await database.close();
+        process.exit(0);
+    }));
+}
