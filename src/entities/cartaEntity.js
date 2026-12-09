@@ -1,5 +1,5 @@
 
-import BaseEntity from "./baseEntity";
+import BaseEntity from "./baseEntity.js";
 
 export default class CartaEntity extends BaseEntity {
     #carId;
@@ -64,5 +64,12 @@ export default class CartaEntity extends BaseEntity {
             row["par_id"],
             row["rod_id"]
         )
+    }
+
+    toCarta() {
+        return {
+            codigo: this.#carCodigo, imagem: this.#carImagem, ordem: this.#carOrdem,
+            visivel: this.#carVisivel === 'S', valor: this.#carValor, naipe: this.#carNaipe,
+        };
     }
 }

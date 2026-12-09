@@ -1,48 +1,25 @@
-import Database from "../db/database.js";
-import SalaEntity from "../entities/salaEntity.js";
-
 export default class SalaRepository {
-  #banco;
+    constructor(database) { this.database = database; }
 
-  constructor() {
-    this.#banco = new Database();
-  }
-
-  async obterPorId(id) {
-    let sql = "select * from tb_sala where sal_id = ?";
-    let rows = await this.#banco.ExecutaComando(sql, [id]);
-    if (rows.length > 0) {
-      return SalaEntity.toMap(rows[0]);
-    }
-    return null;
-  }
-
-   async listar() {
-        let sql = "select * from tb_sala";
-        let rows = await this.#banco.ExecutaComando(sql);
-
-        let lista = [];
-        for(let row of rows) {
-            lista.push(SalaEntity.toMap(row));
-        }
-
-        return lista;
-    }
-  
-    async listarPorUsu(usu){
-      let sql = 'select * from tb_sala where usu_id = ?'
-      let rows = await this.#banco.ExecutaComando(sql,[usu])
-
-      let lista = []
-      for(let r of rows){
-        lista.push(SalaEntity.toMap(r))
-      }
+    async bloquear(id, db) {
+        const rows = await db.query('SELECT sal_id FROM tb_sala WHERE sal_id = ? FOR UPDATE', [id]);
+        return rows.length > 0;
     }
 
-    async criar(nome, usuId) {
-        let sql = "insert into tb_sala(sal_nome, usu_id) values (?, ?)";
-        let salaiInserida = this.#banco.ExecutaComandoLastInserted(sql, [nome, usuId]);
-        
-        return salaiInserida;
-    } 
+    async criar(sala) {
+        const result = await this.database.query('INSERT INTO tb_sala (sal_nome, usu_id) VALUES (?, ?)', [sala.salNome, sala.usuId]);
+        return result.insertId;
+    }
+
+    async listarPorUsu(usuarioId) {
+        return this.database.query(`
+            SELECT s.sal_id AS salId, s.sal_nome AS salNome,
+                (SELECT COUNT(*) FROM tb_participante p WHERE p.sal_id = s.sal_id AND p.par_dtsaida IS NULL) AS participantes,
+                CASE WHEN EXISTS (SELECT 1 FROM tb_rodada r WHERE r.sal_id = s.sal_id AND r.rod_dtfim IS NULL)
+                    THEN 'Em andamento' ELSE 'Aguardando' END AS status
+            FROM tb_sala s
+            WHERE s.usu_id = ? OR EXISTS (
+                SELECT 1 FROM tb_participante p WHERE p.sal_id = s.sal_id AND p.usu_id = ? AND p.par_dtsaida IS NULL)
+            ORDER BY s.sal_id DESC`, [usuarioId, usuarioId]);
+    }
 }
